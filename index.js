@@ -23,7 +23,7 @@ app.get("/api/products", (req, res) => {
 });*/
 
 app.use("/api/products", productsRouter); //ruta para los alimentos
-app.use;
+
 //Puerto en el que se ejecutará la aplicación
 const PORT = 3000;
 app.listen(PORT, () => {

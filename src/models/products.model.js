@@ -11,6 +11,7 @@ export const getAllProducts = async () => {
       ...doc.data(),
     }));
     console.log("Productos obtenidos:", products);
+    return products;
   } catch (error) {
     console.error("Error al obtener productos:", error);
   }
@@ -30,3 +31,4 @@ export const getProductById = async (id) => {
     throw error;
   }
 };
+
