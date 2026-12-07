@@ -1,29 +1,23 @@
 import { Router } from "express";
-import { getAllProducts, getProductById } from "../models/products.model.js";
+import {
+  getAllProducts,
+  getProductById,
+  createProduct,
+  deleteProduct,
+} from "../controllers/products.controller.js";
+import { login } from "../controllers/auth.controller.js";
+
 const router = Router();
-/*router.get("/", getAllProducts);*/
 
-router.get("/", async (req, res) => {
-  try {
-    const products = await getAllProducts();
-    res.status(200).json(products);
-  } catch (error) {
-    console.error("Error fetching products:", error);
-    res.status(500).json({ error: "Error al obtener productos" });
-  }
-});
-
-router.get("/:id", async (req, res) => {
-  const { id } = req.params;
-  try {
-    const product = await getProductById(id);
-    if (!product) {
-      return res.status(404).json({ error: "Producto no encontrado" });
-    }
-    res.status(200).json(product);
-  } catch (error) {
-    console.error("Error fetching product:", error);
-    res.status(500).json({ error: "Error al obtener el producto" });
-  }
-});
+/*todos los productos*/
+router.get("/", getAllProducts);
+//Uno
+router.get("/:id", getProductById);
+//crear
+router.post("/create", createProduct);
+//eliminar
+router.delete("/:id", deleteProduct);
+//login
+router.post("/login", login);
 export default router;
+
