@@ -6,6 +6,7 @@ import {
   deleteProduct,
 } from "../controllers/products.controller.js";
 import { login } from "../controllers/auth.controller.js";
+import { validateProductData } from "../services/products.service.js";
 
 const router = Router();
 
@@ -17,7 +18,6 @@ router.get("/:id", getProductById);
 router.post("/create", createProduct);
 //eliminar
 router.delete("/:id", deleteProduct);
-//login
-router.post("/login", login);
-export default router;
 
+router.post("/", validateProductData, createProduct);
+export default router;
