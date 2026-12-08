@@ -1,4 +1,13 @@
-import { collection, getDocs, doc, getDoc, addDoc, deleteDoc } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  addDoc,
+  deleteDoc,
+  updateDoc,
+  
+} from "firebase/firestore";
 import { db } from "../config/firebase.js";
 
 const productsCollection = collection(db, "products");
@@ -50,18 +59,35 @@ export const createProduct = async (productData) => {
 export const deleteProduct = async (id) => {
   try {
     const docRef = doc(db, "products", id);
-  const docSnap = await getDoc(docRef);
-  
-  if (docSnap.exists()) {
-    const deletedData= { id: docSnap.id, ...docSnap.data() };
-    await deleteDoc(docRef);
-    console.log("Producto eliminado:", id);
-    return deletedData;
-  }else {
-    console.log("No such document!");
-    return null;
-  }
-}catch (error) {
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      const deletedData = { id: docSnap.id, ...docSnap.data() };
+      await deleteDoc(docRef);
+      console.log("Producto eliminado:", id);
+      return deletedData;
+    } else {
+      console.log("No such document!");
+      return null;
+    }
+  } catch (error) {
     console.error("Error al eliminar el producto:", error);
     throw error;
-  }};
+  }
+};
+
+export const updateProductById = async (id, productData) => {
+  try {
+    const docRef = doc(productsCollection, id);
+    const docSnap = await getDoc(docRef);
+    if (!docSnap.exists()) {
+      return null;
+    }
+
+    await updateDoc(docRef, productData);
+    return { id, ...productData };
+  } catch {
+    console.log("Error al actualizar el producto:", error);
+    throw error;
+  }
+};
