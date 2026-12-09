@@ -21,5 +21,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log("Servidor escuchando en http://localhost:3000");
+  console.log("Servidor escuchando en http://localhost:${PORT}");
 });
