@@ -9,9 +9,6 @@ export const getAllProducts = async (req, res) => {
   try {
     const products = await listProducts();
     res.status(200).json(products);
-    if (!products) {
-      return res.status(404).json({ error: "No se encontraron productos" });
-    }
   } catch (error) {
     console.error("Error fetching products:", error);
     res.status(500).json({ error: "Error al obtener los productos" });

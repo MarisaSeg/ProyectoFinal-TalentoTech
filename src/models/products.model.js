@@ -23,6 +23,7 @@ export const getAllProducts = async () => {
     console.log("Productos obtenidos:", products);
     return products;
   } catch (error) {
+    throw error
     console.error("Error al obtener productos:", error);
   }
 };
